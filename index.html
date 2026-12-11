@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grandmother's Best Home Recipes | Домашние рецепты бабушки</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: {
+                            light: '#FFFFF0',
+                            DEFAULT: '#FAF9F0',
+                            warm: '#F5F5DC',
+                            border: '#E8E6D1'
+                        },
+                        skysoft: {
+                            light: '#E3F2FD',
+                            DEFAULT: '#B3E5FC',
+                            accent: '#4FC3F7',
+                            deep: '#0288D1',
+                            dark: '#01579B'
+                        },
+                        charcoal: '#2C3E50'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Subtle Lace/Linen Pattern & Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF9F0;
+            color: #2C3E50;
+            background-image: radial-gradient(#B3E5FC 0.75px, transparent 0.75px), radial-gradient(#B3E5FC 0.75px, #FAF9F0 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        .glass-ivory {
+            background: rgba(255, 255, 240, 0.92);
+            backdrop-filter: blur(8px);
+        }
+        .recipe-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .recipe-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 32px -10px rgba(2, 136, 209, 0.16);
+        }
+        /* Custom Scrollbar for Modals */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B3E5FC;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4FC3F7;
+        }
+        .ingredient-checked {
+            text-decoration: line-through;
+            opacity: 0.55;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-ivory border-b border-ivory-border shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-skysoft-light border border-skysoft flex items-center justify-center text-skysoft-deep shadow-sm group-hover:bg-skysoft transition">
+                    <i class="fa-solid fa-utensils text-lg"></i>
+                </div>
+                <div>
+                    <span class="block font-serif text-xl sm:text-2xl font-bold text-charcoal tracking-tight leading-none">
+                        Grandma's Kitchen
+                    </span>
+                    <span class="block text-xs font-medium text-skysoft-deep tracking-wider uppercase mt-0.5">
+                        Домашние рецепты бабушки
+                    </span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-3">
+                <!-- Built-in Mini Kitchen Timer Trigger -->
+                <button onclick="toggleTimerDrawer()" class="px-3.5 py-2.5 rounded-xl bg-skysoft-light hover:bg-skysoft text-skysoft-dark font-medium text-sm flex items-center gap-2 transition border border-skysoft shadow-sm" title="Kitchen Timer">
+                    <i class="fa-regular fa-clock text-skysoft-deep"></i>
+                    <span id="navTimerBadge" class="hidden sm:inline">Kitchen Timer</span>
+                    <span id="navTimerCountdown" class="hidden font-mono font-bold text-skysoft-deep">00:00</span>
+                </button>
+
+                <!-- Add Family Recipe Button -->
+                <button onclick="openAddModal()" class="px-4 py-2.5 rounded-xl bg-skysoft-deep hover:bg-skysoft-dark text-ivory-light font-medium text-sm flex items-center gap-2 transition shadow-md">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add Family Recipe</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating Kitchen Timer Bar (Collapsible) -->
+    <div id="timerDrawer" class="hidden bg-skysoft-light border-b border-skysoft shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-ivory-light text-skysoft-deep flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-bell"></i>
+                </span>
+                <div>
+                    <p class="text-sm font-semibold text-charcoal">Grandma's Stove Timer</p>
+                    <p class="text-xs text-slate-600">Set minutes while simmering or baking</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="setQuickTimer(5)" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-ivory-light hover:bg-white border border-skysoft text-charcoal transition">+5m</button>
+                <button onclick="setQuickTimer(15)" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-ivory-light hover:bg-white border border-skysoft text-charcoal transition">+15m</button>
+                <button onclick="setQuickTimer(30)" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-ivory-light hover:bg-white border border-skysoft text-charcoal transition">+30m</button>
+                <div class="flex items-center bg-ivory-light rounded-xl px-3 py-1.5 border border-skysoft mx-1">
+                    <span id="timerDisplay" class="font-mono text-lg font-bold text-skysoft-dark w-16 text-center">10:00</span>
+                </div>
+                <button id="timerStartBtn" onclick="startPauseTimer()" class="px-3.5 py-1.5 rounded-xl bg-skysoft-deep hover:bg-skysoft-dark text-white text-xs font-semibold transition">
+                    Start
+                </button>
+                <button onclick="resetTimer()" class="px-3 py-1.5 rounded-xl bg-ivory-warm hover:bg-white text-charcoal text-xs font-semibold border border-ivory-border transition">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-12 sm:py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-ivory-light rounded-3xl border border-ivory-border shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Editorial Content -->
+                <div class="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-skysoft-light border border-skysoft text-skysoft-dark text-xs font-semibold tracking-wide uppercase w-fit mb-6">
+                        <i class="fa-solid fa-heart text-skysoft-deep"></i>
+                        <span>Heirloom Family Cookbook • Семейная книга рецептов</span>
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal leading-tight mb-5">
+                        Warmth from Grandmother’s Stove, <span class="text-skysoft-deep italic font-normal">Saved for Every Generation.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl">
+                        From rich ruby Borscht simmered on Sunday mornings to golden Syrniki dusted with powdered sugar—explore timeless homemade dishes (домашние блюда) complete with exact cooking times, portion scaling, and Grandma’s cherished kitchen secrets.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#recipes-section" class="px-6 py-3.5 rounded-2xl bg-skysoft-deep hover:bg-skysoft-dark text-ivory-light font-semibold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+                            <span>Explore Recipes</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-ivory border border-ivory-border text-sm text-charcoal">
+                            <i class="fa-regular fa-clock text-skysoft-deep text-lg"></i>
+                            <span><strong id="totalRecipeCount">6</strong> Tested Family Classics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Cozy Photo Collage -->
+                <div class="lg:col-span-5 bg-skysoft-light/60 p-6 sm:p-8 flex items-center justify-center relative border-t lg:border-t-0 lg:border-l border-ivory-border">
+                    <div class="relative w-full max-w-md">
+                        <div class="rounded-2xl overflow-hidden shadow-lg border-4 border-ivory-light aspect-[4/3] bg-ivory-warm">
+                            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80"
+                                 alt="Traditional Homemade Borscht Soup"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/E3F2FD/0288D1?text=Grandma%27s+Homemade+Soup';"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <!-- Floating Time & Tradition Badge -->
+                        <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 bg-ivory-light rounded-2xl p-4 shadow-lg border border-skysoft max-w-xs">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-skysoft-light text-skysoft-deep flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-fire-burner"></i>
+                                </div>
+                                <div>
+                                    <p class="font-serif font-bold text-charcoal text-sm">Slow-Simmered Love</p>
+                                    <p class="text-xs text-slate-500">Every recipe includes Prep & Cook times</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Category Filter Bar -->
+    <main id="recipes-section" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="bg-ivory-light rounded-3xl p-5 sm:p-6 border border-ivory-border shadow-sm mb-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- Category Pills -->
+                <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+                    <button data-category="All" onclick="setCategory('All')" class="category-btn active px-4 py-2 rounded-xl text-sm font-semibold transition bg-skysoft-deep text-ivory-light shadow-sm">
+                        All Dishes
+                    </button>
+                    <button data-category="Soups & Mains" onclick="setCategory('Soups & Mains')" class="category-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-ivory hover:bg-skysoft-light text-charcoal border border-ivory-border">
+                        <i class="fa-solid fa-bowl-food mr-1.5 text-skysoft-deep"></i>Soups & Mains
+                    </button>
+                    <button data-category="Baking & Pies" onclick="setCategory('Baking & Pies')" class="category-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-ivory hover:bg-skysoft-light text-charcoal border border-ivory-border">
+                        <i class="fa-solid fa-bread-slice mr-1.5 text-skysoft-deep"></i>Baking & Pies
+                    </button>
+                    <button data-category="Desserts & Pancakes" onclick="setCategory('Desserts & Pancakes')" class="category-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-ivory hover:bg-skysoft-light text-charcoal border border-ivory-border">
+                        <i class="fa-solid fa-mug-hot mr-1.5 text-skysoft-deep"></i>Desserts & Pancakes
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-skysoft-deep text-sm"></i>
+                    <input type="text" id="searchInput" oninput="filterRecipes()" placeholder="Search dish or ingredient..."
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep focus:ring-2 focus:ring-skysoft-light text-sm text-charcoal placeholder-slate-400">
+                </div>
+            </div>
+        </div>
+
+        <!-- Recipes Grid -->
+        <div id="recipesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Recipe cards injected dynamically by JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-ivory-light rounded-3xl border border-ivory-border">
+            <div class="w-16 h-16 rounded-2xl bg-skysoft-light text-skysoft-deep flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-cookie-bite"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">No matching recipes found</h3>
+            <p class="text-slate-600 text-sm mb-6">Try searching for another ingredient like "apples", "potatoes", or reset filters.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-skysoft-deep text-ivory-light text-sm font-semibold hover:bg-skysoft-dark transition">
+                Show All Recipes
+            </button>
+        </div>
+    </main>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/50 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="bg-ivory-light rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-skysoft relative animate-fadeIn">
+            <!-- Close Button -->
+            <button onclick="closeRecipeModal()" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-ivory-light/95 hover:bg-skysoft-light text-charcoal border border-ivory-border shadow-md flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div id="modalContent">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Family Recipe Modal -->
+    <div id="addRecipeModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/50 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="bg-ivory-light rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-skysoft p-6 sm:p-8 relative">
+            <div class="flex items-center justify-between pb-4 border-b border-ivory-border mb-6">
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-charcoal">Add Grandmother's Recipe</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Save your cherished family dish to this cookbook</p>
+                </div>
+                <button onclick="closeAddModal()" class="w-9 h-9 rounded-full bg-ivory hover:bg-skysoft-light text-charcoal flex items-center justify-center border border-ivory-border transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="newRecipeForm" onsubmit="saveNewRecipe(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Dish Name *</label>
+                        <input type="text" id="newTitle" required placeholder="e.g., Grandma's Beef Vareniki"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Russian / Subtitle</label>
+                        <input type="text" id="newSubtitle" placeholder="e.g., Домашние вареники"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Category *</label>
+                        <select id="newCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm">
+                            <option value="Soups & Mains">Soups & Mains</option>
+                            <option value="Baking & Pies">Baking & Pies</option>
+                            <option value="Desserts & Pancakes">Desserts & Pancakes</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Prep Time (mins) *</label>
+                        <input type="number" id="newPrepTime" required min="1" value="20"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Cook Time (mins) *</label>
+                        <input type="number" id="newCookTime" required min="1" value="40"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Servings *</label>
+                        <input type="number" id="newServings" required min="1" value="4"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Photo URL (Optional)</label>
+                        <input type="url" id="newImage" placeholder="https://images.unsplash.com/..."
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Short Description *</label>
+                    <input type="text" id="newDescription" required placeholder="A warm, comforting family favorite..."
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Ingredients (one per line) *</label>
+                    <textarea id="newIngredients" rows="4" required placeholder="500g flour&#10;2 farm eggs&#10;1 cup warm milk&#10;Pinch of salt"
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Cooking Steps (one per line) *</label>
+                    <textarea id="newSteps" rows="4" required placeholder="Mix flour, eggs, and warm milk into a soft dough.&#10;Let rest for 20 minutes under a clean linen towel.&#10;Cook until golden and serve warm."
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">Grandma's Secret Tip</label>
+                    <input type="text" id="newSecret" placeholder="e.g., Always add a spoonful of sour cream when serving!"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:outline-none focus:border-skysoft-deep text-sm">
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeAddModal()" class="px-5 py-2.5 rounded-xl bg-ivory hover:bg-ivory-warm text-charcoal text-sm font-medium border border-ivory-border transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-skysoft-deep hover:bg-skysoft-dark text-ivory-light text-sm font-semibold shadow-md transition">
+                        Save to Cookbook
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Replaces alert) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+        <div class="bg-ivory-light border-2 border-skysoft-deep text-charcoal px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-skysoft-light text-skysoft-deep flex items-center justify-center">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <p id="toastMessage" class="text-sm font-semibold"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-ivory-light border-t border-ivory-border py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-skysoft-light text-skysoft-deep flex items-center justify-center border border-skysoft">
+                    <i class="fa-solid fa-heart"></i>
+                </span>
+                <div>
+                    <p class="font-serif font-bold text-charcoal">Grandmother's Best Home Recipes</p>
+                    <p class="text-xs text-slate-500">Домашние рецепты бабушки • Cooked with patience & love</p>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 text-center sm:text-right">
+                Light Blue & Ivory Heirloom Edition • Preserving homemade traditions
+            </p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // Curated Default Grandmother Recipes with reliable food photography & detailed cooking times
+        const defaultRecipes = [
+            {
+                id: 1,
+                title: "Classic Ruby Borscht",
+                subtitle: "Наваристый бабушкин борщ",
+                category: "Soups & Mains",
+                prepTime: 25,
+                cookTime: 65,
+                totalTime: "1 hr 30 mins",
+                servings: 6,
+                difficulty: "Medium",
+                image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80",
+                description: "Rich, velvety beetroot and beef soup simmered slowly with sweet cabbage, potatoes, and served with a generous dollop of cold sour cream and fresh dill.",
+                ingredients: [
+                    { amount: 500, unit: "g", name: "beef chuck on the bone" },
+                    { amount: 2, unit: "medium", name: "red beetroots, peeled and grated" },
+                    { amount: 3, unit: "medium", name: "potatoes, cubed" },
+                    { amount: 300, unit: "g", name: "fresh white cabbage, finely shredded" },
+                    { amount: 1, unit: "large", name: "carrot, grated" },
+                    { amount: 1, unit: "large", name: "yellow onion, finely diced" },
+                    { amount: 2, unit: "tbsp", name: "tomato paste" },
+                    { amount: 1, unit: "tbsp", name: "apple cider vinegar (keeps the ruby color)" },
+                    { amount: 3, unit: "cloves", name: "garlic, minced with fresh dill" }
+                ],
+                steps: [
+                    "Place beef in a heavy pot with 2.5 liters of cold water. Bring to a boil, skim off any foam, and simmer gently for 45 minutes until tender.",
+                    "Sauté diced onion and grated carrot in butter or sunflower oil until golden. Add grated beets, tomato paste, and vinegar; sauté for 8 minutes.",
+                    "Remove beef, shred into bite-sized pieces, and return to the broth along with cubed potatoes. Simmer for 10 minutes.",
+                    "Stir in shredded cabbage and the sautéed beetroot mixture. Simmer gently for another 10 minutes until vegetables are tender.",
+                    "Turn off the heat, stir in crushed garlic and fresh dill, cover with a lid, and let rest for 20 minutes before serving with smetana (sour cream)."
+                ],
+                secretTip: "Always add a teaspoon of vinegar or lemon juice to the beets while sautéing—this locks in that vibrant ruby-red color!"
+            },
+            {
+                id: 2,
+                title: "Crispy Baked Samsa",
+                subtitle: "Хрустящая домашняя самса",
+                category: "Baking & Pies",
+                prepTime: 35,
+                cookTime: 30,
+                totalTime: "1 hr 05 mins",
+                servings: 6,
+                difficulty: "Medium",
+                image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80",
+                description: "Golden, multi-layered flaky puff pastry triangles stuffed with juicy hand-chopped spiced lamb and sweet onions, topped with toasted sesame seeds.",
+                ingredients: [
+                    { amount: 500, unit: "g", name: "flaky puff pastry dough (or homemade layered dough)" },
+                    { amount: 400, unit: "g", name: "lamb or beef, finely hand-chopped" },
+                    { amount: 3, unit: "large", name: "yellow onions, finely diced" },
+                    { amount: 1, unit: "tsp", name: "whole cumin seeds (zira), crushed" },
+                    { amount: 1, unit: "tsp", name: "sea salt and freshly ground black pepper" },
+                    { amount: 1, unit: "large", name: "egg yolk (for golden glaze)" },
+                    { amount: 1, unit: "tbsp", name: "white and black sesame seeds" }
+                ],
+                steps: [
+                    "Preheat your oven to 200°C (390°F) and line a baking sheet with parchment paper.",
+                    "In a bowl, combine finely chopped meat, diced onions, crushed cumin seeds, salt, and black pepper. Mix gently so the onions release their sweet juices.",
+                    "Roll out the puff pastry sheet and cut into squares or circles. Spoon a generous mound of meat filling into the center of each piece.",
+                    "Fold the edges up into classic three-cornered triangles, pinching the seams tightly so none of the savory juices escape.",
+                    "Place seam-side down on the baking sheet, brush with beaten egg yolk, sprinkle with sesame seeds, and bake for 28–30 minutes until deeply golden and flaky."
+                ],
+                secretTip: "Always chop the meat and onions by hand with a sharp knife rather than using a grinder—this keeps every samsa bursting with rich broth inside."
+            },
+            {
+                id: 3,
+                title: "Grandma's Apple Sharlotka",
+                subtitle: "Воздушная яблочная шарлотка",
+                category: "Baking & Pies",
+                prepTime: 15,
+                cookTime: 40,
+                totalTime: "55 mins",
+                servings: 8,
+                difficulty: "Easy",
+                image: "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?auto=format&fit=crop&w=900&q=80",
+                description: "Cloud-light sponge cake packed with tart orchard apples and warm cinnamon, baked to a delicate golden crust and dusted with powdered sugar.",
+                ingredients: [
+                    { amount: 4, unit: "large", name: "tart apples (Antonovka or Granny Smith)" },
+                    { amount: 4, unit: "large", name: "eggs, room temperature" },
+                    { amount: 180, unit: "g", name: "granulated sugar" },
+                    { amount: 160, unit: "g", name: "all-purpose flour, sifted" },
+                    { amount: 1, unit: "tsp", name: "ground cinnamon" },
+                    { amount: 1, unit: "tsp", name: "vanilla extract" },
+                    { amount: 15, unit: "g", name: "butter for greasing the pan" }
+                ],
+                steps: [
+                    "Preheat oven to 180°C (350°F). Butter a 22cm round baking pan and dust lightly with flour.",
+                    "Peel and slice the apples into thin wedges, tossing them gently with ground cinnamon.",
+                    "Beat eggs and sugar together with a mixer for 6–7 minutes until pale, thick, and tripled in volume.",
+                    "Gently fold sifted flour and vanilla into the egg foam using a spatula in upward motions so the batter stays airy.",
+                    "Arrange apples in the pan, pour batter evenly over them, and bake for 35–40 minutes until a toothpick comes out clean."
+                ],
+                secretTip: "Do not open the oven door during the first 25 minutes of baking so the sponge stays tall and fluffy."
+            },
+            {
+                id: 4,
+                title: "Lacy Thin Pancakes (Blinchiki)",
+                subtitle: "Тонкие ажурные блинчики",
+                category: "Desserts & Pancakes",
+                prepTime: 15,
+                cookTime: 25,
+                totalTime: "40 mins",
+                servings: 6,
+                difficulty: "Easy",
+                image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=900&q=80",
+                description: "Delicate, paper-thin golden crepes speckled with lacy edges, brushed with melted farm butter and stacked warm for tea with jam, honey, or sour cream.",
+                ingredients: [
+                    { amount: 500, unit: "ml", name: "warm whole milk" },
+                    { amount: 3, unit: "large", name: "farm eggs, room temperature" },
+                    { amount: 200, unit: "g", name: "all-purpose flour, sifted" },
+                    { amount: 2, unit: "tbsp", name: "granulated sugar" },
+                    { amount: 0.5, unit: "tsp", name: "fine salt" },
+                    { amount: 3, unit: "tbsp", name: "melted unsalted butter (plus extra for brushing)" },
+                    { amount: 100, unit: "ml", name: "boiling water (for lacy holes)" }
+                ],
+                steps: [
+                    "Whisk eggs, sugar, and salt together until frothy. Pour in half of the warm milk and whisk until smooth.",
+                    "Gradually whisk in the sifted flour so no lumps remain, then pour in the remaining milk and melted butter.",
+                    "Slowly stir in the boiling water to create a silky, pourable batter, and let it rest on the counter for 15 minutes.",
+                    "Heat a lightly greased crepe skillet over medium-high heat. Pour a ladleful of batter while tilting the pan in a circle to coat thinly.",
+                    "Cook for 45–60 seconds until golden lace appears underneath, flip carefully for 20 seconds, and brush each hot blinchik with melted butter."
+                ],
+                secretTip: "Adding a splash of boiling water at the very end creates those signature tiny lacy bubbles and makes the blinchiki remarkably tender."
+            },
+            {
+                id: 5,
+                title: "Crispy Potato Draniki",
+                subtitle: "Хрустящие картофельные драники",
+                category: "Soups & Mains",
+                prepTime: 20,
+                cookTime: 20,
+                totalTime: "40 mins",
+                servings: 4,
+                difficulty: "Easy",
+                image: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=900&q=80",
+                description: "Lacy, golden-crisp grated potato fritters seasoned with sweet onion, sizzling hot from the cast-iron skillet with cool sour cream.",
+                ingredients: [
+                    { amount: 800, unit: "g", name: "starchy potatoes, peeled" },
+                    { amount: 1, unit: "medium", name: "yellow onion" },
+                    { amount: 1, unit: "large", name: "egg" },
+                    { amount: 2, unit: "tbsp", name: "all-purpose flour" },
+                    { amount: 1, unit: "tsp", name: "sea salt" },
+                    { amount: 4, unit: "tbsp", name: "sunflower oil for frying" }
+                ],
+                steps: [
+                    "Finely grate the peeled potatoes and onion. Grating the onion directly into the potatoes prevents them from darkening.",
+                    "Place the grated mixture in a colander or clean towel and gently squeeze out excess liquid.",
+                    "Stir in the egg, flour, salt, and a pinch of black pepper until combined.",
+                    "Heat oil in a skillet over medium-high heat. Spoon thin mounds of batter into the pan and flatten slightly.",
+                    "Fry for 3–4 minutes per side until lacy and golden brown. Drain briefly on paper towels and serve hot."
+                ],
+                secretTip: "Grate the onion first or alternate with the potatoes—onion juice keeps the potatoes bright golden instead of turning gray."
+            },
+            {
+                id: 6,
+                title: "Braided Poppy Seed Roll (Makowiec)",
+                subtitle: "Рулет с маком к чаю",
+                category: "Baking & Pies",
+                prepTime: 35,
+                cookTime: 35,
+                totalTime: "1 hr 10 mins",
+                servings: 10,
+                difficulty: "Medium",
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+                description: "Soft, buttery sweet yeast dough swirled with honey-sweetened poppy seeds and walnuts—made for long evening tea conversations.",
+                ingredients: [
+                    { amount: 350, unit: "g", name: "bread or all-purpose flour" },
+                    { amount: 120, unit: "ml", name: "warm milk" },
+                    { amount: 7, unit: "g", name: "instant dry yeast" },
+                    { amount: 60, unit: "g", name: "melted butter" },
+                    { amount: 50, unit: "g", name: "sugar" },
+                    { amount: 200, unit: "g", name: "poppy seeds, simmered and ground" },
+                    { amount: 3, unit: "tbsp", name: "floral honey" },
+                    { amount: 50, unit: "g", name: "chopped walnuts" }
+                ],
+                steps: [
+                    "Dissolve yeast and a pinch of sugar in warm milk. Knead with flour, remaining sugar, and melted butter into a soft, supple dough. Let rise for 1 hour.",
+                    "Simmer poppy seeds in water for 15 minutes, drain well, and mix with honey and chopped walnuts.",
+                    "Roll the risen dough into a neat rectangle, spread the sweet poppy seed filling evenly, and roll up tightly.",
+                    "Brush the top with beaten egg yolk and bake at 180°C (350°F) for 30–35 minutes until richly golden.",
+                    "Cool on a wire rack wrapped loosely in a clean linen towel so the crust stays tender."
+                ],
+                secretTip: "Covering warm sweet bread with a clean cotton towel right out of the oven keeps the crust soft as velvet."
+            }
+        ];
+
+        // Load recipes from localStorage or initialize defaults (using v3 key after removing Mashed Potatoes)
+        let recipes = JSON.parse(localStorage.getItem('grandma_recipes_v3')) || defaultRecipes;
+        let currentCategory = 'All';
+        let currentScale = 1;
+        let activeRecipeId = null;
+
+        // Kitchen Timer State
+        let timerSeconds = 600; // Default 10 mins
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRecipes();
+        });
+
+        // Filter & Render Recipes
+        function setCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'category-btn active px-4 py-2 rounded-xl text-sm font-semibold transition bg-skysoft-deep text-ivory-light shadow-sm';
+                } else {
+                    btn.className = 'category-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-ivory hover:bg-skysoft-light text-charcoal border border-ivory-border';
+                }
+            });
+            filterRecipes();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            setCategory('All');
+        }
+
+        function filterRecipes() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const filtered = recipes.filter(recipe => {
+                const matchesCategory = currentCategory === 'All' || recipe.category === currentCategory;
+                const matchesTitle = recipe.title.toLowerCase().includes(query) ||
+                                     (recipe.subtitle && recipe.subtitle.toLowerCase().includes(query)) ||
+                                     recipe.description.toLowerCase().includes(query);
+                const matchesIngredient = recipe.ingredients.some(ing => ing.name.toLowerCase().includes(query));
+                return matchesCategory && (matchesTitle || matchesIngredient);
+            });
+            renderRecipes(filtered);
+        }
+
+        function renderRecipes(list = recipes) {
+            const grid = document.getElementById('recipesGrid');
+            const emptyState = document.getElementById('emptyState');
+            document.getElementById('totalRecipeCount').textContent = recipes.length;
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = list.map(recipe => `
+                <article class="recipe-card bg-ivory-light rounded-3xl border border-ivory-border overflow-hidden flex flex-col justify-between shadow-sm">
+                    <div>
+                        <!-- Image Container with Cooking Time Badge -->
+                        <div class="relative aspect-[16/10] bg-skysoft-light overflow-hidden">
+                            <img src="${recipe.image}"
+                                 alt="${recipe.title}"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/E3F2FD/0288D1?text=${encodeURIComponent(recipe.title)}';"
+                                 class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                            
+                            <!-- Category Pill -->
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-ivory-light/95 backdrop-blur-sm text-charcoal text-xs font-semibold border border-ivory-border shadow-sm">
+                                ${recipe.category}
+                            </span>
+
+                            <!-- Cooking Time Pill -->
+                            <span class="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-skysoft-deep text-ivory-light text-xs font-bold shadow-md flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock"></i>
+                                ${recipe.totalTime}
+                            </span>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6">
+                            <p class="text-xs font-medium text-skysoft-deep tracking-wide mb-1">${recipe.subtitle || 'Домашний рецепт'}</p>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal mb-2.5 leading-snug">
+                                ${recipe.title}
+                            </h3>
+                            <p class="text-sm text-slate-600 line-clamp-2 leading-relaxed mb-4">
+                                ${recipe.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="flex items-center justify-between text-xs text-slate-500 border-t border-ivory-border pt-4 mb-4">
+                            <span class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-fire-burner text-skysoft-deep"></i>
+                                Cook: <strong class="text-charcoal">${recipe.cookTime}m</strong>
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-users text-skysoft-deep"></i>
+                                <strong class="text-charcoal">${recipe.servings}</strong> servings
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-hat-chef text-skysoft-deep"></i>
+                                ${recipe.difficulty || 'Home'}
+                            </span>
+                        </div>
+
+                        <button onclick="openRecipeModal(${recipe.id})"
+                                class="w-full py-3 px-4 rounded-2xl bg-skysoft-light hover:bg-skysoft-deep text-skysoft-dark hover:text-ivory-light font-semibold text-sm transition flex items-center justify-center gap-2 border border-skysoft">
+                            <span>View Full Recipe</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Open Detailed Recipe Modal
+        function openRecipeModal(id) {
+            const recipe = recipes.find(r => r.id === id);
+            if (!recipe) return;
+
+            activeRecipeId = id;
+            currentScale = 1;
+            renderModalContent(recipe);
+
+            const modal = document.getElementById('recipeModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRecipeModal() {
+            document.getElementById('recipeModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function scalePortions(scale) {
+            currentScale = scale;
+            const recipe = recipes.find(r => r.id === activeRecipeId);
+            if (recipe) renderModalContent(recipe);
+        }
+
+        function formatAmount(amount, scale) {
+            if (!amount) return '';
+            const val = amount * scale;
+            return Number.isInteger(val) ? val : val.toFixed(1).replace(/\.0$/, '');
+        }
+
+        function renderModalContent(recipe) {
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <!-- Hero Banner Inside Modal -->
+                <div class="relative h-64 sm:h-80 bg-skysoft-light">
+                    <img src="${recipe.image}"
+                         alt="${recipe.title}"
+                         onerror="this.onerror=null;this.src='https://placehold.co/900x450/E3F2FD/0288D1?text=${encodeURIComponent(recipe.title)}';"
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/25 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-ivory-light">
+                        <span class="inline-block px-3 py-1 rounded-full bg-skysoft-deep text-xs font-semibold mb-2">
+                            ${recipe.category}
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">${recipe.title}</h2>
+                        <p class="text-skysoft text-sm sm:text-base font-medium mt-0.5">${recipe.subtitle || ''}</p>
+                    </div>
+                </div>
+
+                <!-- Time & Portion Strip -->
+                <div class="bg-skysoft-light/60 border-b border-ivory-border px-6 sm:px-8 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-ivory-light rounded-2xl p-3 border border-ivory-border text-center">
+                        <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Prep Time</p>
+                        <p class="font-bold text-charcoal text-sm sm:text-base mt-0.5"><i class="fa-solid fa-knife-kitchen text-skysoft-deep mr-1"></i>${recipe.prepTime} mins</p>
+                    </div>
+                    <div class="bg-ivory-light rounded-2xl p-3 border border-ivory-border text-center">
+                        <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Cook Time</p>
+                        <p class="font-bold text-charcoal text-sm sm:text-base mt-0.5"><i class="fa-solid fa-fire-burner text-skysoft-deep mr-1"></i>${recipe.cookTime} mins</p>
+                    </div>
+                    <div class="bg-ivory-light rounded-2xl p-3 border border-ivory-border text-center">
+                        <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Total Time</p>
+                        <p class="font-bold text-skysoft-deep text-sm sm:text-base mt-0.5"><i class="fa-regular fa-clock mr-1"></i>${recipe.totalTime}</p>
+                    </div>
+                    <div class="bg-ivory-light rounded-2xl p-3 border border-ivory-border text-center">
+                        <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Servings (${recipe.servings * currentScale})</p>
+                        <div class="flex items-center justify-center gap-1.5 mt-1">
+                            <button onclick="scalePortions(1)" class="px-2 py-0.5 rounded-lg text-xs font-bold ${currentScale === 1 ? 'bg-skysoft-deep text-white' : 'bg-ivory text-charcoal border border-ivory-border'}">1x</button>
+                            <button onclick="scalePortions(2)" class="px-2 py-0.5 rounded-lg text-xs font-bold ${currentScale === 2 ? 'bg-skysoft-deep text-white' : 'bg-ivory text-charcoal border border-ivory-border'}">2x</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two-Column Ingredients & Steps -->
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Ingredients Checklist -->
+                    <div class="lg:col-span-5 bg-ivory rounded-2xl p-5 border border-ivory-border h-fit">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Ingredients</h3>
+                            <span class="text-xs text-slate-500">Tap to check off</span>
+                        </div>
+                        <ul class="space-y-2.5">
+                            ${recipe.ingredients.map((ing, idx) => `
+                                <li onclick="toggleIngredient(this)" class="flex items-start gap-3 p-2 rounded-xl hover:bg-skysoft-light/50 cursor-pointer transition select-none">
+                                    <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-skysoft-deep cursor-pointer" onclick="event.stopPropagation(); toggleIngredient(this.parentElement)">
+                                    <span class="text-sm text-charcoal leading-snug">
+                                        ${ing.amount ? `<strong class="text-skysoft-dark">${formatAmount(ing.amount, currentScale)} ${ing.unit}</strong> ` : ''}
+                                        ${ing.name}
+                                    </span>
+                                </li>
+                            `).join('')}
+                        </ul>
+
+                        <!-- Quick Start Timer for this Recipe's Cook Time -->
+                        <div class="mt-6 pt-4 border-t border-ivory-border">
+                            <button onclick="startRecipeTimer(${recipe.cookTime})" class="w-full py-2.5 px-4 rounded-xl bg-skysoft-light hover:bg-skysoft text-skysoft-dark font-semibold text-xs flex items-center justify-center gap-2 transition border border-skysoft">
+                                <i class="fa-solid fa-stopwatch text-skysoft-deep"></i>
+                                <span>Set Kitchen Timer for ${recipe.cookTime} mins</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Instructions -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal mb-4">Preparation Steps</h3>
+                            <ol class="space-y-4">
+                                ${recipe.steps.map((step, index) => `
+                                    <li class="flex gap-4">
+                                        <span class="w-7 h-7 rounded-full bg-skysoft-deep text-ivory-light font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                            ${index + 1}
+                                        </span>
+                                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${step}</p>
+                                    </li>
+                                `).join('')}
+                            </ol>
+                        </div>
+
+                        <!-- Grandma's Secret Tip Box -->
+                        ${recipe.secretTip ? `
+                            <div class="bg-skysoft-light/80 border-l-4 border-skysoft-deep rounded-2xl p-5">
+                                <div class="flex items-center gap-2 text-skysoft-dark font-serif font-bold text-base mb-1">
+                                    <i class="fa-solid fa-sparkles text-skysoft-deep"></i>
+                                    <span>Grandma's Secret Tip</span>
+                                </div>
+                                <p class="text-sm text-charcoal leading-relaxed italic">
+                                    "${recipe.secretTip}"
+                                </p>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleIngredient(liElement) {
+            const checkbox = liElement.querySelector('input[type="checkbox"]');
+            const textSpan = liElement.querySelector('span');
+            if (event.target !== checkbox) {
+                checkbox.checked = !checkbox.checked;
+            }
+            textSpan.classList.toggle('ingredient-checked', checkbox.checked);
+        }
+
+        // Add New Recipe Modal Logic
+        function openAddModal() {
+            document.getElementById('addRecipeModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddModal() {
+            document.getElementById('addRecipeModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function saveNewRecipe(e) {
+            e.preventDefault();
+            const prep = parseInt(document.getElementById('newPrepTime').value, 10) || 15;
+            const cook = parseInt(document.getElementById('newCookTime').value, 10) || 30;
+            const totalMins = prep + cook;
+            const hours = Math.floor(totalMins / 60);
+            const mins = totalMins % 60;
+            const totalFormatted = hours > 0 ? `${hours} hr ${mins > 0 ? mins + ' mins' : ''}`.trim() : `${mins} mins`;
+
+            const rawIngredients = document.getElementById('newIngredients').value.split('\n').filter(line => line.trim() !== '');
+            const formattedIngredients = rawIngredients.map(line => ({
+                amount: null,
+                unit: '',
+                name: line.trim()
+            }));
+
+            const rawSteps = document.getElementById('newSteps').value.split('\n').filter(line => line.trim() !== '');
+            const imageInput = document.getElementById('newImage').value.trim();
+
+            const newRecipe = {
+                id: Date.now(),
+                title: document.getElementById('newTitle').value.trim(),
+                subtitle: document.getElementById('newSubtitle').value.trim() || 'Семейный рецепт',
+                category: document.getElementById('newCategory').value,
+                prepTime: prep,
+                cookTime: cook,
+                totalTime: totalFormatted,
+                servings: parseInt(document.getElementById('newServings').value, 10) || 4,
+                difficulty: "Family Recipe",
+                image: imageInput || "https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=900&q=80",
+                description: document.getElementById('newDescription').value.trim(),
+                ingredients: formattedIngredients,
+                steps: rawSteps,
+                secretTip: document.getElementById('newSecret').value.trim() || "Cook with patience and share with the people you love."
+            };
+
+            recipes.unshift(newRecipe);
+            localStorage.setItem('grandma_recipes_v3', JSON.stringify(recipes));
+
+            document.getElementById('newRecipeForm').reset();
+            closeAddModal();
+            setCategory('All');
+            showToast(`Added "${newRecipe.title}" to Grandma's Cookbook!`);
+        }
+
+        // Built-In Kitchen Timer Functions
+        function toggleTimerDrawer() {
+            const drawer = document.getElementById('timerDrawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = formatted;
+            document.getElementById('navTimerCountdown').textContent = formatted;
+        }
+
+        function setQuickTimer(minutes) {
+            timerSeconds += minutes * 60;
+            updateTimerDisplay();
+        }
+
+        function startRecipeTimer(minutes) {
+            closeRecipeModal();
+            document.getElementById('timerDrawer').classList.remove('hidden');
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerSeconds = minutes * 60;
+            updateTimerDisplay();
+            startPauseTimer();
+            showToast(`Kitchen timer set for ${minutes} minutes!`);
+        }
+
+        function startPauseTimer() {
+            const btn = document.getElementById('timerStartBtn');
+            const navBadge = document.getElementById('navTimerBadge');
+            const navCountdown = document.getElementById('navTimerCountdown');
+
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btn.textContent = 'Resume';
+            } else {
+                if (timerSeconds <= 0) timerSeconds = 600;
+                isTimerRunning = true;
+                btn.textContent = 'Pause';
+                navBadge.classList.add('hidden');
+                navCountdown.classList.remove('hidden');
+
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        btn.textContent = 'Start';
+                        navBadge.classList.remove('hidden');
+                        navCountdown.classList.add('hidden');
+                        showToast("Ding! Grandma's kitchen timer is finished!");
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerSeconds = 600;
+            updateTimerDisplay();
+            document.getElementById('timerStartBtn').textContent = 'Start';
+            document.getElementById('navTimerBadge').classList.remove('hidden');
+            document.getElementById('navTimerCountdown').classList.add('hidden');
+        }
+
+        // Custom Toast Notification Helper
+        function showToast(message) {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Close modals on Escape key or backdrop click
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeRecipeModal();
+                closeAddModal();
+            }
+        });
+        document.getElementById('recipeModal').addEventListener('click', (e) => {
+            if (e.target.id === 'recipeModal') closeRecipeModal();
+        });
+        document.getElementById('addRecipeModal').addEventListener('click', (e) => {
+            if (e.target.id === 'addRecipeModal') closeAddModal();
+        });
+    </script>
+</body>
+</html>
